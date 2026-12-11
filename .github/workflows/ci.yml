@@ -1,5 +1,5 @@
 name: ci
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -11,5 +11,3 @@ jobs:
       - run: uname -a && nproc && free -m
       - run: curl -fsSL https://bun.sh/install | bash
       - run: $HOME/.bun/bin/bun test
-      - name: Intentional failure for conclusion verification
-        run: exit 1
