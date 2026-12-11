@@ -1,0 +1,13 @@
+name: ci
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: [self-hosted, fishbowl]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: uname -a && nproc && free -m
+      - run: curl -fsSL https://bun.sh/install | bash
+      - run: ~/.bun/bin/bun test
